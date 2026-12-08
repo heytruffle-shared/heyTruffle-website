@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useConsent } from "@/lib/consent";
 
 // Microsoft Clarity — same account as the RestoHost site (project "resto-host").
 // Session recordings + heatmaps. Initialized once from the root layout so it
@@ -11,7 +12,11 @@ import { useEffect } from "react";
 const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 
 export default function ClarityInit() {
+  // Nothing loads until the visitor accepts cookies (see lib/consent.ts).
+  const consent = useConsent();
   useEffect(() => {
+    if (consent !== "granted") return;
+
     // Without an ID Clarity.init would throw — skip it entirely rather than
     // load a broken tracker.
     if (!CLARITY_PROJECT_ID) return;
@@ -61,7 +66,7 @@ export default function ClarityInit() {
         cancelIdleCallback(idleHandle);
       }
     };
-  }, []);
+  }, [consent]);
 
   return null;
 }

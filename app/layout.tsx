@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import { preload } from "react-dom";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -11,6 +10,8 @@ import Clarity from "@/components/layout/Clarity";
 import Reb2b from "@/components/layout/Reb2b";
 import SiteJsonLd from "@/components/layout/JsonLd";
 import Graph8 from "@/components/layout/Graph8";
+import HubSpot from "@/components/layout/HubSpot";
+import ConsentBanner from "@/components/layout/ConsentBanner";
 import CalendlyModal from "@/components/ui/CalendlyModal";
 
 /* FONTS — self-hosted latin slices, NOT next/font/google. This is a measured
@@ -177,14 +178,8 @@ export default function RootLayout({
         <SiteJsonLd />
         <Graph8 />
         <CalendlyModal />
-        {/* HubSpot tracking code (marketing analytics), requested by marketing.
-            Portal 51953974. Loaded after hydration so it stays off the
-            critical path; https instead of the snippet's protocol-relative URL. */}
-        <Script
-          id="hs-script-loader"
-          src="https://js.hs-scripts.com/51953974.js"
-          strategy="afterInteractive"
-        />
+        <HubSpot />
+        <ConsentBanner />
       </body>
     </html>
   );

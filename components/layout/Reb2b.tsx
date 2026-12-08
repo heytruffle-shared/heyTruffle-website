@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useConsent } from "@/lib/consent";
 
 const REB2B_KEY = process.env.NEXT_PUBLIC_REB2B_KEY;
 
@@ -34,7 +35,11 @@ const REB2B_KEY = process.env.NEXT_PUBLIC_REB2B_KEY;
  * snippet — dropping it removes the collision.
  */
 export default function Reb2b() {
+  // Nothing loads until the visitor accepts cookies (see lib/consent.ts).
+  const consent = useConsent();
   useEffect(() => {
+    if (consent !== "granted") return;
+
     if (!REB2B_KEY) return;
 
     let cancelled = false;
@@ -65,7 +70,7 @@ export default function Reb2b() {
         cancelIdleCallback(idleHandle);
       }
     };
-  }, []);
+  }, [consent]);
 
   return null;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useConsent } from "@/lib/consent";
 
 /**
  * graph8 — event tracking (https://events.flow.graph8.com/p.js). Same
@@ -15,7 +16,11 @@ const GRAPH8_WRITE_KEY = process.env.NEXT_PUBLIC_GRAPH8_WRITE_KEY;
 const GRAPH8_SRC = "https://events.flow.graph8.com/p.js";
 
 export default function Graph8() {
+  // Nothing loads until the visitor accepts cookies (see lib/consent.ts).
+  const consent = useConsent();
   useEffect(() => {
+    if (consent !== "granted") return;
+
     if (!GRAPH8_WRITE_KEY) return;
 
     let cancelled = false;
@@ -52,7 +57,7 @@ export default function Graph8() {
         cancelIdleCallback(idleHandle);
       }
     };
-  }, []);
+  }, [consent]);
 
   return null;
 }
