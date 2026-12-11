@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsButton from "./CookieSettingsButton";
 import Image from "next/image";
 import { BookDemoButton } from "@/components/ui/BookDemoButton";
 import { demoAppUrl } from "@/lib/demoAssistant";
@@ -203,6 +204,9 @@ export default function Footer() {
               <Link href="/anti-spam" className={`${linkClass} text-[14px]`}>
                 Anti-Spam Policy
               </Link>
+            </li>
+            <li>
+              <CookieSettingsButton className={`${linkClass} text-[14px]`} />
             </li>
           </ul>
         </div>

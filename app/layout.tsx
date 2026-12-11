@@ -10,6 +10,8 @@ import Clarity from "@/components/layout/Clarity";
 import Reb2b from "@/components/layout/Reb2b";
 import SiteJsonLd from "@/components/layout/JsonLd";
 import Graph8 from "@/components/layout/Graph8";
+import HubSpot from "@/components/layout/HubSpot";
+import ConsentBanner from "@/components/layout/ConsentBanner";
 import CalendlyModal from "@/components/ui/CalendlyModal";
 
 /* FONTS — self-hosted latin slices, NOT next/font/google. This is a measured
@@ -176,6 +178,8 @@ export default function RootLayout({
         <SiteJsonLd />
         <Graph8 />
         <CalendlyModal />
+        <HubSpot />
+        <ConsentBanner />
       </body>
     </html>
   );
